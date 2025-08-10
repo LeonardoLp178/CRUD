@@ -30,34 +30,44 @@ public class CRUD extends Application {
         public int getId() {
             return id;
         }
+
         public void setId(int id) {
             this.id = id;
         }
+
         public String getTitulo() {
             return titulo;
         }
+
         public void setTitulo(String titulo) {
             this.titulo = titulo;
         }
+
         public String getDescripcion() {
             return descripcion;
         }
+
         public void setDescripcion(String descripcion) {
             this.descripcion = descripcion;
         }
+
         public String getPrioridad() {
             return prioridad;
         }
+
         public void setPrioridad(String prioridad) {
             this.prioridad = prioridad;
         }
+
         public LocalDate getFechaLimite() {
             return fechaLimite;
         }
+
         public void setFechaLimite(LocalDate fechaLimite) {
             this.fechaLimite = fechaLimite;
         }
     }
+
     private final List<Tarea> tareas = new ArrayList<>();
     private int nextId = 1;
 
@@ -128,5 +138,13 @@ public class CRUD extends Application {
         primaryStage.setTitle("Gestor de Tareas");
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+
+    private void agregarTarea() {
+        Tarea nueva = new Tarea(nextId++, tituloField.getText(), descripcionArea.getText(),
+                prioridadBox.getValue(), fechaPicker.getValue());
+        tareas.add(nueva);
+        actualizarLista();
+        limpiarCampos();
     }
 }
