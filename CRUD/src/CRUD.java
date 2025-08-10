@@ -147,4 +147,15 @@ public class CRUD extends Application {
         actualizarLista();
         limpiarCampos();
     }
+    private void editarTarea() {
+        Tarea seleccionada = tableView.getSelectionModel().getSelectedItem();
+        if (seleccionada != null) {
+            seleccionada.setTitulo(tituloField.getText());
+            seleccionada.setDescripcion(descripcionArea.getText());
+            seleccionada.setPrioridad(prioridadBox.getValue());
+            seleccionada.setFechaLimite(fechaPicker.getValue());
+            actualizarLista();
+            limpiarCampos();
+        }
+    }
 }
