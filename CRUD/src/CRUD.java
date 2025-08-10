@@ -158,4 +158,12 @@ public class CRUD extends Application {
             limpiarCampos();
         }
     }
+    private void eliminarTarea() {
+        Tarea seleccionada = tableView.getSelectionModel().getSelectedItem();
+        if (seleccionada != null) {
+            tareas.removeIf(t -> t.getId() == seleccionada.getId());
+            actualizarLista();
+            limpiarCampos();
+        }
+    }
 }
